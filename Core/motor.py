@@ -1,5 +1,7 @@
+
 import random
 import math
+import numpy
  
 # Constantes de Eventos
 EVENTO_CHEGADA = "CHEGADA"
