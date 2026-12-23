@@ -1,4 +1,4 @@
-gui.py - interface gráfica
+
 import json
  
 import FreeSimpleGUI as sg
@@ -6,9 +6,8 @@ import FreeSimpleGUI as sg
 from Core.motor import config_padrao
  
  
-# A função cria_formulario_config cria a janela com o formulário dos parâmetros da simulação.
+# janela com o formulário dos parâmetros da simulação.
 def cria_formulario_config(config_inicial):
-    # Cores da janela
     sg.theme("LightBlue")
     
     # Coluna da esquerda: os nomes dos parâmetros
@@ -85,4 +84,3 @@ if __name__ == "__main__":
     # Fecha a janela
     win_cfg.close()
  
-O Claude terminou a resposta
