@@ -6,7 +6,7 @@ graficos = importlib.import_module("Core.gráficos")
 res.update(metricas)                   # junta as métricas aos resultados
 graficos.grafico_evolucao_fila(res)    # abre o gráfico da fila
 
-# Métricas de desempenho do laboratório (enunciado, secção 4).
+# Métricas de desempenho do laboratório.
 # Todas as funções usam os resultados devolvidos por simula_laboratorio.
 
 
