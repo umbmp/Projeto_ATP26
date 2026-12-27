@@ -54,3 +54,6 @@ def grafico_ocupacao_maquinas(res):
     ax.set_ylim(0, 100)
     ax.legend()
     plt.show()
+# ns se é necessario aqui provavelmente temos de criar outra pasta
+graficos.grafico_histograma_esperas(res)
+graficos.grafico_ocupacao_maquinas(res)
