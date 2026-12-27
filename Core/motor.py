@@ -140,7 +140,7 @@ def simula_laboratorio(config):
                 maq["amostra_atual"] = proxima["id"]
                 maq["inicio_ocupacao"] = tempo_atual
                 
-                duracao = filas.gera_tempo_servico(config["service_distribution"], 
+                duracao = gr.gera_tempo_servico(config["service_distribution"], 
                                            config["mean_service_time"], 
                                            config.get("service_std_dev", 2.0))
                 
