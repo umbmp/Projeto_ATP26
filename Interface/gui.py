@@ -48,16 +48,16 @@ def cria_formulario_config(config_inicial):
 
  
 def gravar_json(config, caminho_ficheiro="config_laboratorio.json"):
-    # Abre o ficheiro para escrever ("w"); fecha-se sozinho no fim
+    
     with open(caminho_ficheiro, "w", encoding="utf-8") as f:
-        # Escreve o dicionário no ficheiro, indentado e com acentos
+        
         json.dump(config, f, indent=4, ensure_ascii=False)
     print(f"Configuração guardada com sucesso em '{caminho_ficheiro}'.")
  
 def carregar_json(caminho_ficheiro="config_laboratorio.json"):
-    # Abre o ficheiro para ler ("r")
+    
     with open(caminho_ficheiro, "r", encoding="utf-8") as f:
-        # Converte o texto JSON outra vez em dicionário
+        
         config = json.load(f)
     print(f"Configuração carregada com sucesso de '{caminho_ficheiro}'.")
     return config
