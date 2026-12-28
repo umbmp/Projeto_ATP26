@@ -3,7 +3,7 @@ import random
 import math 
 
 # Tempo que demora uma análise (aleatório)
-def gera_tempo_servico(tipo_distrib, media, desvio=2.0, t_minimo=1.0):
+def gerar_tempo_servico(tipo_distrib, media, desvio=2.0, t_minimo=1.0):
     if tipo_distrib == "exponential":
         return max(t_minimo, random.expovariate(1.0 / media))
         
@@ -18,7 +18,11 @@ def gera_tempo_servico(tipo_distrib, media, desvio=2.0, t_minimo=1.0):
     return max(t_minimo, media)
 
 # Minutos que passam até chegar a próxima amostra (aleatório)
-def gera_intervalo_chegada(taxa_chegada_hora):
+def gerar_intervalo_chegada(taxa_chegada_hora):
     taxa_minuto = taxa_chegada_hora / 60.0 # conversão de unidades
     u = random.random()
     return -math.log(1.0 - u) / taxa_minuto
+
+def gerar_prioridade():
+    return random.randint(1, 2)
+    
