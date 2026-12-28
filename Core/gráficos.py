@@ -1,16 +1,25 @@
 
 import matplotlib.pyplot as plt
- 
+
  
 # A função grafico_evolucao_fila desenha o número de amostras em espera ao longo do tempo.
-def grafico_evolucao_fila(res):
+
+def grafico_evolucao_fila(res, ficheiro="evolucao_fila.png"):
     fig, ax = plt.subplots(figsize=(10, 4))
-    # historico_fila = lista de pares (instante, nº em espera). Separa em x e y
+    
     tempos_f = [p[0] for p in res["historico_fila"]]
     tamanhos_f = [p[1] for p in res["historico_fila"]]
+
+
     # Gráfico em degraus: o valor mantém-se até ao evento seguinte
-    ax.step(tempos_f, tamanhos_f, where="post", color="darkred", linewidth=1.5)
-    # Linha horizontal com o comprimento médio da fila
+    ax.step(tempos_f, tamanhos_f, where="post", color="darkred", linewidth=1.5, label="Total")
+    nomes = {1: ("Urgentes", "red"), 2: ("Rotina", "green")}
+    for p in res["historico_prioridade"]:
+        historico = res["historico_prioridade"][p]
+        nome, cor = nomes[p]
+        ax.step([h[0] for h in historico], [h[1] for h in historico],
+            where="post", color=cor, linewidth=1, label=nome)
+
     ax.axhline(res["comprimento_medio_fila"], color="black", linestyle="--", 
                       label=rf"Média $L_q$ = {res['comprimento_medio_fila']:.2f}")
     # Título, nomes dos eixos, legenda e grelha
@@ -21,10 +30,10 @@ def grafico_evolucao_fila(res):
     ax.grid(True, linestyle="--", alpha=0.5)
     plt.show()
 
-#Código da mafalda (pessoa 2)
+#mafalda 
 
 # HISTOGRAMA: mostra quantas amostras esperaram cada intervalo de tempo.
-def grafico_histograma_esperas(res):
+def grafico_histograma_esperas(res, ficheiro="histograma_esperas.png"):
     # Junta numa lista o tempo de espera de cada amostra concluída
     esperas = [amostra["tempo_espera"] for amostra in res["historico"]]
 
@@ -35,11 +44,12 @@ def grafico_histograma_esperas(res):
     ax.set_xlabel("Tempo de Espera (minutos)")
     ax.set_ylabel("Número de Amostras")
     ax.grid(True, axis="y", linestyle="--", alpha=0.5)
+    fig.savefig(ficheiro, dpi=150, bbox_inches="tight")
     plt.show()
 
 
 # OCUPAÇÃO: uma barra por máquina, com a percentagem de tempo a trabalhar.
-def grafico_ocupacao_maquinas(res):
+def grafico_ocupacao_maquinas(res, ficheiro="ocupacao_maquinas.png"):
     nomes = [maq["id"] for maq in res["maquinas"]]
     ocupacoes = [maq["taxa_ocupacao_pct"] for maq in res["maquinas"]]
 
@@ -53,7 +63,13 @@ def grafico_ocupacao_maquinas(res):
     ax.set_ylabel("Ocupação (%)")
     ax.set_ylim(0, 100)
     ax.legend()
+    fig.savefig(ficheiro, dpi=150, bbox_inches="tight")
     plt.show()
-# ns se é necessario aqui provavelmente temos de criar outra pasta
-graficos.grafico_histograma_esperas(res)
-graficos.grafico_ocupacao_maquinas(res)
+
+if __name__ == "__main__":
+    from Core.motor import simula_laboratorio, config_padrao
+ 
+    res = simula_laboratorio(config_padrao)
+    grafico_evolucao_fila(res)
+    grafico_histograma_esperas(res)
+    grafico_ocupacao_maquinas(res)
